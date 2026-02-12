@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Be My Valentine? 💘</title>
+
+    <style>
+        body {
+            background: linear-gradient(to right, #ffd6e7, #ffe6f0);
+            text-align: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        h1 {
+            margin-top: 80px;
+            color: #ff1a75;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            position: absolute;
+            transition: 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d88;
+            color: white;
+            left: 40%;
+            top: 55%;
+        }
+
+        #noBtn {
+            background-color: #444;
+            color: white;
+            left: 55%;
+            top: 55%;
+        }
+
+        #emoji {
+            font-size: 40px;
+            position: absolute;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Will You Be My Valentine? 💖</h1>
+
+    <button id="yesBtn" onclick="sayYes()">Yes 💕</button>
+    <button id="noBtn" onmouseover="growYes()">No 😈</button>
+
+    <div id="emoji"></div>
+
+    <script>
+        let yesSize = 18;
+
+        const emojis = ["💖", "💘", "💝", "😍", "🥰", "💗", "💕", "🎬", "🍕"];
+
+        function growYes() {
+            let yesBtn = document.getElementById("yesBtn");
+            let noBtn = document.getElementById("noBtn");
+
+            // Make YES button bigger
+            yesSize += 10;
+            yesBtn.style.fontSize = yesSize + "px";
+            yesBtn.style.padding = (yesSize/2) + "px";
+
+            let x = Math.random() * (window.innerWidth - 100);
+            let y = Math.random() * (window.innerHeight - 50);
+
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+          
+            let emoji = document.getElementById("emoji");
+            emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * window.innerWidth + "px";
+            emoji.style.top = Math.random() * window.innerHeight + "px";
+        }
+
+        function sayYes() {
+            document.body.innerHTML = `
+                <h1 style="margin-top:100px; color:#ff0066;">
+                    YAYYYYY!!! 💞💞💞
+                </h1>
+
+                <p style="font-size:28px; margin:20px;">
+                    You just made me the happiest person ever 😭💖
+                </p>
+
+                <p style="font-size:24px; margin:20px; max-width:600px; margin-left:auto; margin-right:auto;">
+                    Let's do a movie night, order in, watch a movie and 
+                    <b>sleep virtually in each other's arms</b> 🥰🎬🍕💗
+                </p>
+
+                <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" width="300">
+            `;
+        }
+    </script>
+
+</body>
+</html>
